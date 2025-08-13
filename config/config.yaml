@@ -1,0 +1,14 @@
+data:
+  train_path: artifacts/train.csv
+  test_path: artifacts/test.csv
+
+model:
+  type: RandomForestRegressor
+  params:
+    n_estimators: 200
+    max_depth: null
+    random_state: 42
+
+preprocessing:
+  drop_columns: ["Id"]
+  target: "SalePrice"

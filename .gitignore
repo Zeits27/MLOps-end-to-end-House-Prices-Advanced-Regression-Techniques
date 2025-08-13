@@ -1,0 +1,37 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
+env/
+venv/
+.venv/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+
+# Logs
+logs/
+*.log
+
+# MLflow artifacts & database
+mlruns/
+mlflow.db
+
+# Dataset & artifacts
+artifacts/model.pkl
+artifacts/feature_columns.json
+artifacts/scaler.pkl
+
+# System files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+
+# Docker
+*.pid
