@@ -2,13 +2,59 @@ data:
   train_path: artifacts/train.csv
   test_path: artifacts/test.csv
 
-model:
-  type: RandomForestRegressor
-  params:
-    n_estimators: 200
-    max_depth: null
-    random_state: 42
-
 preprocessing:
-  drop_columns: ["Id"]
-  target: "SalePrice"
+  target: SalePrice
+  id_column: Id
+  # Train on log1p(SalePrice): prices are right-skewed and Kaggle scores on the log scale
+  log_target: true
+  # Two very large houses (>4,000 sq ft) sold far below market (partial sales).
+  # The dataset author recommends dropping them; we drop them from TRAINING rows only,
+  # the holdout is never filtered, so its metrics stay honest.
+  remove_outliers: true
+
+training:
+  holdout_size: 0.2      # final check on houses the models never saw
+  cv_folds: 5            # model selection uses cross-validation on the training part
+  random_state: 42
+  selection_metric: cv_rmse_log
+
+models:
+  # Reproduces the original version of this project (fill NaN with 0, raw target)
+  baseline_random_forest:
+    n_estimators: 200
+    random_state: 42
+    n_jobs: -1
+  ridge:
+    alpha: 10.0
+  random_forest:
+    n_estimators: 400
+    min_samples_leaf: 1
+    max_features: 0.33
+    random_state: 42
+    n_jobs: -1
+  xgboost:
+    n_estimators: 1500
+    learning_rate: 0.03
+    max_depth: 3
+    subsample: 0.8
+    colsample_bytree: 0.5
+    min_child_weight: 2
+    reg_lambda: 1.0
+    random_state: 42
+    n_jobs: -1
+
+  # Average of the two strongest, very different models (linear + trees)
+  ensemble:
+    members: [ridge, xgboost]
+
+mlflow:
+  enabled: true
+  # Overridden by the MLFLOW_TRACKING_URI environment variable when it is set.
+  # The default writes runs to a local SQLite file, so no server is needed to train.
+  tracking_uri: sqlite:///mlflow.db
+  experiment_name: house_price_experiment
+
+output:
+  model_path: artifacts/model.pkl
+  model_info_path: artifacts/model_info.json
+  reports_dir: reports

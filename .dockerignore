@@ -1,0 +1,15 @@
+.git
+.github
+.venv
+venv
+env
+__pycache__
+*.pyc
+.pytest_cache
+.ipynb_checkpoints
+mlruns
+mlflow.db
+notebooks
+artifacts/model.pkl
+artifacts/model_info.json
+.DS_Store

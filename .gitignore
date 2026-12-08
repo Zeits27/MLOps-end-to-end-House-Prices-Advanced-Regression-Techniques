@@ -3,6 +3,7 @@ __pycache__/
 *.pyc
 *.pyo
 *.pyd
+.pytest_cache/
 
 # Virtual environment
 env/
@@ -16,14 +17,15 @@ venv/
 logs/
 *.log
 
-# MLflow artifacts & database
+# MLflow runs & database (recreated by `python main.py`)
 mlruns/
+mlartifacts/
 mlflow.db
 
-# Dataset & artifacts
+# Trained model files (recreated by `python main.py`)
 artifacts/model.pkl
+artifacts/model_info.json
 artifacts/feature_columns.json
-artifacts/scaler.pkl
 
 # System files
 .DS_Store
